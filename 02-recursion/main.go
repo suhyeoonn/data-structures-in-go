@@ -4,6 +4,10 @@ import "fmt"
 
 func main()  {
 	// Recursive(3)	
-	result := RecursiveFactorial(4)
-	fmt.Println(result)
+	// result := RecursiveFactorial(4)
+	for i := 1; i < 15; i++ {
+		result := Fibo(i)
+		fmt.Printf(" %d", result)
+	}
+	
 }
