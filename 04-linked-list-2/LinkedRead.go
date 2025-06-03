@@ -8,7 +8,7 @@ type Node struct {
 	next *Node
 }
 
-func main() {
+func LinkedRead() {
 	var head *Node = nil
 	var tail *Node = nil
 	var cur *Node
