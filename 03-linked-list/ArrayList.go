@@ -4,7 +4,7 @@ import "fmt"
 
 const LIST_LEN = 100
 
-type LData *Point
+type LData *NameCard
 
 type ArrayList struct {
 	arr         [LIST_LEN]LData
