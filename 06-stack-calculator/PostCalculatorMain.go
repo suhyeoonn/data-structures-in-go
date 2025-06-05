@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-func main() {
+func PostCalculatorMain() {
 	postExp1 := []rune("42*8+")
 	postExp2 := []rune("123+*4/")
 
