@@ -60,6 +60,15 @@ TODO
 - 순차 리스트: 배열을 기반으로 구현된 리스트
 - 연결 리스트: 메모리의 동적 할당을 기반으로 구현된 리스트
 
+### ADT
+
+- ListInit: 초기화
+- Insert: 리스트에 데이터 저장
+- First: 데이터의 참조를 위한 초기화 진행
+- Next(pdata): 참조된 데이터의 다음 데이터가 pdata가 가리키는 메모리에 저장됨. 참조를 새로 시작하려면 먼저 First 함수를 호출해야 함
+- Remove: 마지막 반환 데이터 삭제
+- Count: 리스트에 저장되어 있는 데이터의 수 반환
+
 ### 배열 기반 리스트
 
 #### 배열 기반 리스트 자료구조 장단점
@@ -78,6 +87,41 @@ TODO
 ### 연결 리스트
 
 > 필요할 때마다 바구니의 역할을 하는 구조체 변수를 하나씩 동적 할당해서 이들을 연결한다.
+
+#### 더미 노드
+
+더미 노드가 없으면 다음과 같은 단점이 있다.
+
+> 노드를 추가, 삭제 그리고 조회하는 방법에 있어서 첫 번째 노드와 두 번째 노드에 차이가 있다.
+
+```go
+var head *Node = nil
+var tail *Node = nil
+
+newNode = &Node{data: readData, next: nil}
+
+if head == nil {
+  head = newNode
+} else {
+  tail.next = newNode
+}
+```
+
+더미 노드는 유효한 데이터를 지니지 않는 그냥 빈 노드를 일컫는 말이다. 하지만 빈 노드를 미리 넣어 두면, 처음 추가되는 노드가 구조상 두 번째 노드가 되므로 노드의 추가, 삭제 및 조회의 과정을 일관된 형태로 구성할 수 있다.
+
+```go
+dummyNode := &Node{data: 0, next: nil}
+head = dummyNode
+tail = dummyNode
+
+// ...
+newNode = &Node{data: readData, next: nil}
+
+tail.next = newNode
+tail = newNode
+```
+
+이처럼 더미 노드를 사용하면 tail이나 head가 nil인지 매번 확인하지 않아도 되며, 항상 next 필드를 통해 노드에 접근하는 일관된 코드 구조를 유지할 수 있다.
 
 ## 스택
 
