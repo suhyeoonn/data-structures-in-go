@@ -33,3 +33,13 @@ func GetLeftSubTree(tree *BTreeNode) *BTreeNode {
 func GetRightSubTree(tree *BTreeNode) *BTreeNode {
 	return tree.right
 }
+
+func DeleteTree(tree **BTreeNode) {
+	if *tree == nil {
+		return
+	}
+
+	DeleteTree(&(*tree).left)
+	DeleteTree(&(*tree).right)
+	*tree = nil
+}

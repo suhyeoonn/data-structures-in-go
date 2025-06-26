@@ -22,9 +22,12 @@ func main() {
 
 	InorderTraverse(bt1, ShowIntData)
 	fmt.Println("====")
+
+	DeleteTree(&bt1.left)
+
 	PreorderTraverse(bt1, ShowIntData)
-	fmt.Println("====")
-	PostorderTraverse(bt1, ShowIntData)
+	// fmt.Println("====")
+	// PostorderTraverse(bt1, ShowIntData)
 
 }
 
