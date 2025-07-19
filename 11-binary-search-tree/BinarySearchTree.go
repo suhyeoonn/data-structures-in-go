@@ -3,149 +3,120 @@ package main
 import "fmt"
 
 func BSTMakeAndInit() *BTreeNode {
-	return MakeBTreeNode()
+	return nil //MakeBTreeNode()
 }
 
-// 노드에 저장된 데이터 반환
-func BSTGetNodeData(bst *BTreeNode) int {
-	return bst.data
+func BSTGetNodeData(node *BTreeNode) int {
+	return node.data
 }
 
-// BST를 대상으로 데이터 저장(노드의 생성과정 포함)
-func BSTInsert(pRoot *BTreeNode, data int) {
-	node := &BTreeNode{
-		data: data,
-	}
+func BSTInsert(root **BTreeNode, data int) {
+	cNode := *root
+	var pNode *BTreeNode
+	for cNode != nil {
+		if data == cNode.data {
+			return
+		}
 
-	tree := pRoot
-	for tree != nil {
-		if tree.GetData() < data {
-			if tree.right == nil {
-				tree.right = node
-				break
-			}
-			tree = tree.right
+		pNode = cNode
+
+		if cNode.data > data {
+			cNode = cNode.GetLeftSubTree()
 		} else {
-			if tree.left == nil {
-				tree.left = node
-				break
-			}
-			tree = tree.left
+			cNode = cNode.GetRightSubTree()
 		}
 	}
 
-	if pRoot == nil {
-		pRoot = node
-	}
+	newNode := &BTreeNode{data: data}
 
+	if *root != nil {
+		if data < pNode.data {
+			pNode.MakeLeftSubTree(newNode)
+		} else {
+			pNode.MakeRightSubTree(newNode)
+		}
+	} else {
+		*root = newNode
+	}
 }
 
-// BST를 대상으로 데이터 탐색
-func BSTSearch(bst *BTreeNode, target int) *BTreeNode {
-	node := bst
+func BSTSearch(root *BTreeNode, data int) *BTreeNode {
 
+	node := root
 	for node != nil {
-		if node.data > target {
-			node = node.left
-		} else if node.data < target {
-			node = node.right
+		if node.data > data {
+			node = node.GetLeftSubTree()
+		} else if node.data < data {
+			node = node.GetRightSubTree()
 		} else {
 			return node
 		}
 	}
-
 	return nil
 }
 
-// 트리에서 노드를 제거하고 제거된 노드의 주소 값을 반환
-func BSTRemove(pRoot *BTreeNode, target int) *BTreeNode {
-	pVRoot := MakeBTreeNode() // 가상 루트 노드
-	pNode := pVRoot           // parent node
-	cNode := pRoot            // current node
-	var dNode *BTreeNode      // delete node
+func BSTRemove(root *BTreeNode, data int) {
+	// 단말노드 없음
+	node := root
+	var parent *BTreeNode
 
-	// 루트 노드를 pVRoot가 가리키는 노드의 오른쪽 자신 노드가 되게 한다
-	ChangeRightSubTree(pVRoot, pRoot)
-
-	// 삭제 대상인 노드를 탐색
-	for cNode != nil && cNode.data != target {
-		pNode = cNode
-
-		if target < cNode.data {
-			cNode = cNode.left
+	for node != nil {
+		if node.data > data {
+			parent = node
+			node = node.GetLeftSubTree()
+		} else if node.data < data {
+			parent = node
+			node = node.GetRightSubTree()
 		} else {
-			cNode = cNode.right
+			break
 		}
 	}
-
-	if cNode == nil {
-		return nil
-	}
-
-	dNode = cNode
-
-	// 첫 번째 경우: 삭제 대상이 단말 노드인 경우
-	if dNode.left == nil && dNode.right == nil {
-		if pNode.left == dNode {
-			pNode.RemoveLeftSubTree()
+	if node.left == nil && node.right == nil {
+		if parent.data > node.data {
+			parent.left = nil
 		} else {
-			pNode.RemoveRightSubTree()
+			parent.right = nil
 		}
-	} else if dNode.left == nil || dNode.right == nil {
+	} else if node.left == nil || node.right == nil {
 		var dcNode *BTreeNode
 
-		if dNode.left != nil {
-			dcNode = dNode.left
+		if node.left != nil {
+			dcNode = node.left
 		} else {
-			dcNode = dNode.right
+			dcNode = node.right
 		}
 
-		if pNode.left == dNode {
-			ChangeLeftSubTree(pNode, dcNode)
+		if parent.GetLeftSubTree() == node {
+			parent.left = dcNode
 		} else {
-			ChangeRightSubTree(pNode, dcNode)
+			parent.right = dcNode
 		}
 	} else {
-		mNode := dNode.right
-		mpNode := dNode
+		mNode := node.right // 대체 노드
+		mpNode := node      // 대체 노드의 부모
 
-		delData := 0
-
-		// 삭제 대상의 대체 노드를 찾는다
-		for mNode != nil {
+		// 우측 트리에서 가장 작은 값 찾기
+		for mNode.left != nil {
 			mpNode = mNode
 			mNode = mNode.left
 		}
 
-		// 대체 노드에 저장된 값을 삭제할 노드에 대입
-		delData = dNode.data
-		dNode.data = mNode.data
+		// 대체 노드 값을 삭제할 노드에 대입
+		node.data = mNode.data
 
 		// 대체 노드의 부모 노드와 자식 노드 연결
+		//mNode는 오른쪽 서브트리에서 가장 작은 값을 가진 후계자 노드입니다.
+		//그리고 그 후계자 노드는 왼쪽 자식이 없기 때문에(위에서 왼쪽 트리를 반복적으로 돌면서 제일 작은 값을 찾았기 때문에), 그 위치에 올 수 있는 건 오직 오른쪽 자식뿐입니다.
 		if mpNode.left == mNode {
-			ChangeLeftSubTree(mpNode, mNode.right)
+			mpNode.left = mNode.right
 		} else {
-			ChangeRightSubTree(mpNode, mNode.right)
+			mpNode.right = mNode.right
 		}
 
-		dNode = mNode
-		dNode.data = delData
 	}
-
-	// 삭제된 노드가 루트 노드인 경우에 대한 추가적인 처리
-	if pVRoot.right != pRoot {
-		pRoot = pVRoot.right
-	}
-
-	return dNode
 
 }
 
-func ShowIntData(data int) {
-	fmt.Printf("%d ", data)
-}
-
-// 이진 탐색 트리에 저장된 모든 노드 데이터 출력
-func BSTShowAll(bst *BTreeNode) {
-	InorderTraverse(bst, ShowIntData)
+func BSTShowAll(root *BTreeNode) {
+	InorderTraverse(root, func(i int) { fmt.Printf("%d ", i) })
 }
