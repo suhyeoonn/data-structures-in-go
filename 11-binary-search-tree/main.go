@@ -19,22 +19,22 @@ func main() {
 
 	BSTShowAll(bstRoot)
 	fmt.Println()
-	BSTRemove(bstRoot, 3)
+	BSTRemove(&bstRoot, 3)
 	// sNode = nil
 
 	BSTShowAll(bstRoot)
 	fmt.Println()
-	BSTRemove(bstRoot, 8)
+	BSTRemove(&bstRoot, 8)
 	// sNode = nil
 
 	BSTShowAll(bstRoot)
 	fmt.Println()
-	BSTRemove(bstRoot, 1)
+	BSTRemove(&bstRoot, 1)
 	// sNode = nil
 
 	BSTShowAll(bstRoot)
 	fmt.Println()
-	BSTRemove(bstRoot, 6)
+	BSTRemove(&bstRoot, 6)
 	// sNode = nil
 
 	BSTShowAll(bstRoot)

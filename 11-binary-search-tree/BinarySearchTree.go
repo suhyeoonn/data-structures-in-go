@@ -55,10 +55,13 @@ func BSTSearch(root *BTreeNode, data int) *BTreeNode {
 	return nil
 }
 
-func BSTRemove(root *BTreeNode, data int) {
+func BSTRemove(root **BTreeNode, data int) {
+	vRoot := &BTreeNode{}
+
 	// 단말노드 없음
-	node := root
-	var parent *BTreeNode
+	node := *root
+	parent := vRoot
+	vRoot.right = *root
 
 	for node != nil {
 		if node.data > data {
@@ -113,6 +116,11 @@ func BSTRemove(root *BTreeNode, data int) {
 			mpNode.right = mNode.right
 		}
 
+	}
+
+	// 삭제된 노드가 루트 노드인 경우
+	if vRoot.right != *root {
+		*root = vRoot.right
 	}
 
 }
